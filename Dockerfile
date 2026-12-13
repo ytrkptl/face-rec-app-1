@@ -5,6 +5,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 FROM node:24-alpine
 RUN apk upgrade --no-cache \
+  && apk add --no-cache tini \
   && rm -rf \
     /usr/local/lib/node_modules \
     /usr/local/bin/npm \
@@ -22,4 +23,5 @@ COPY --chown=node:node . .
 
 USER node
 EXPOSE 5000
+ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "server.js"]
